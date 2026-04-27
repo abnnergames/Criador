@@ -1,135 +1,235 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!DOCTYPE html><html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Wiki Personagem</title>
-
-<style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f5f5;
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisverse</title><style>
+:root{
+    --main:#3b82f6;
+    --bg1:#0f172a;
+    --bg2:#1e3a8a;
 }
 
-/* TOPO */
-.topbar {
-    background: #2d2d2d;
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2));
     color: white;
-    padding: 10px;
-    font-size: 18px;
+    overflow-x: hidden;
+}
+
+/* FUNDO ANIMADO MELHORADO */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(59,130,246,0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: moveBg 15s linear infinite;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    from { transform: translate(0,0); }
+    to { transform: translate(-80px,-80px); }
+}
+
+/* HEADER */
+.topbar {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--main);
+    text-shadow: 0 0 20px var(--main);
+}
+
+.logo img{
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 10px var(--main);
+}
+
+.logo img{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 15px var(--main);
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #93c5fd;
+    letter-spacing: 2px;
 }
 
 /* CONTAINER */
 .main {
     max-width: 900px;
     margin: auto;
-    background: white;
-    padding: 15px;
+    background: rgba(17,24,39,0.85);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    animation: fade 1s ease;
 }
 
-/* TÍTULO */
+@keyframes fade {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .title {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: bold;
+    margin-bottom: 10px;
 }
 
-/* AVISO */
+/* AVISO ESTILO POPUP */
 .warning {
-    background: #eee;
-    border: 1px solid #ccc;
-    padding: 10px;
-    margin: 10px 0;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--main);
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    text-align: center;
+    z-index: 10;
+}
+
+.warning button {
+    margin-top: 10px;
+    padding: 5px 15px;
+    border: none;
+    background: var(--main);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
 /* IMAGEM */
 .image {
     text-align: center;
+    margin: 15px 0;
 }
 
 .image img {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px black;
+    transition: 0.4s;
+}
+
+.image img:hover {
+    transform: scale(1.07) rotate(1deg);
 }
 
 /* MENU */
 .toc {
-    border: 1px solid #ccc;
-    width: 200px;
-    padding: 10px;
-    margin: 10px 0;
-    background: #fafafa;
+    border: 1px solid #334155;
+    padding: 12px;
+    margin: 20px 0;
+    background: #1e293b;
+    border-radius: 12px;
 }
 
-/* SEÇÕES */
+.toc a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.toc a:hover {
+    color: white;
+}
+
 h2 {
-    border-bottom: 2px solid #ccc;
+    border-bottom: 2px solid var(--main);
     padding-bottom: 5px;
 }
 
-/* CAIXA DE ESTATÍSTICAS */
+/* STATS MAIS BONITO */
 .stats {
-    background: #f0f0f0;
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat {
+    background: #0f172a;
     padding: 10px;
-    border: 1px solid #ccc;
+    border-radius: 8px;
+    border-left: 3px solid var(--main);
 }
 
-.stats p {
-    margin: 5px 0;
+/* BOTÃO VOLTAR TOPO */
+#topBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--main);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50px;
+    cursor: pointer;
 }
-</style>
+</style></head><body><!-- AVISO POPUP --><div class="warning" id="popup">
+    <p><b>Aviso!</b><br>O site ainda não está finalizado.<br>Este é o primeiro personagem do Wisverse.</p>
+    <button onclick="document.getElementById('popup').style.display='none'">Fechar</button>
+</div><div class="topbar">
+    <div class="logo">
+    <img src="https://i.postimg.cc/mg4qbM3y/469-Sem-Titulo-20260426171423.png">
+    ᏔᏆՏᏙᎬᎡՏᎬ
+</div>
+    <div class="subtitle">NOVELS</div>
+</div><div class="main"><div class="title">General Grevius</div>
 
-</head>
-
-<body>
-
-<div class="topbar">
-    Criador: John
+<div class="image">
+    <img src="https://media.tenor.com/PkwKq3o1Uv8AAAAM/reacion-poder.gif">
 </div>
 
-<div class="main">
-
-    <!-- NOME -->
-    <div class="title">tinky winky</div>
-
-    <!-- AVISO -->
-    <div class="warning">
-        Aviso: este site ê beta
-    </div>
-
-    <!-- IMAGEM -->
-    <div class="image">
-        <img src="https://media.tenor.com/PkwKq3o1Uv8AAAAM/reacion-poder.gif">
-    </div>
-
-    <!-- MENU -->
-    <div class="toc">
-        <b>Conteúdo</b>
-        <ol>
-            <li>Resumo:</li>
-            <li>Poderes e Estatísticas</li>
-            <li>Outros</li>
-        </ol>
-    </div>
-
-    <!-- RESUMO -->
-    <h2>Resumo</h2>
-    <p>
-    tinky winky ê um ser criador de mundos e novels que se juntou em um grupo de novels e mundos chamado "Wisverse" e o verso no geral de acordo com o um dos criadores(eduardo) ê "tier 0 4 camadas" mais o criador do site não sabe o tier das novels do tinky, então ele chutara :D
-    </p>
-
-    <!-- PODERES -->
-    <h2>Poderes e Estatísticas</h2>
-
-    <div class="stats">
-        <p><b>Nível: 5-B</b> </p>
-        <p><b>Nome: tinky winky</b> </p>
-        <p><b>Origem: wisverse</b> </p>
-        <p><b>Sexo: masculino</b> </p>
-        <p><b>Idade: N/A</b> </p>
-        <p><b>Poderes e Habilidades: crições de mundos e novas historias</b> </p>
-    </div>
-
+<div class="toc">
+    <b>Conteúdo</b>
+    <ol>
+        <li><a href="#resumo">Resumo</a></li>
+        <li><a href="#poderes">Poderes</a></li>
+    </ol>
 </div>
+
+<h2 id="resumo">Resumo</h2>
+<p>
+Um robô assassino contratado por Ash para eliminar múltiplas entidades poderosas como Fluxes e Aeon.
+</p>
+
+<h2 id="poderes">Poderes e Estatísticas</h2>
+
+<div class="stats">
+    <div class="stat"><b>Nível:</b> 5-B</div>
+    <div class="stat"><b>Nome:</b> Tinky Winky</div>
+    <div class="stat"><b>Origem:</b> Wisverse</div>
+    <div class="stat"><b>Sexo:</b> Masculino</div>
+    <div class="stat"><b>Idade:</b> N/A</div>
+    <div class="stat"><b>Poder:</b> Criação de mundos</div>
+</div>
+
+</div><button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 </body>
 </html>
